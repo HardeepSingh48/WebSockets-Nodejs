@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebSocket Test</title>
+</head>
+<body>
+  <h1>WebSocket Test</h1>
+  <script>
+    const ws = new WebSocket("ws://localhost:3000");
+
+    ws.onopen = () => {
+      console.log("Connected!");
+      ws.send(JSON.stringify({ type: "PING" }));
+      ws.send(JSON.stringify({
+        type: "CHAT",
+        payload: { text: "Hello from browser", roomId: "room1" }
+      }));
+    };
+
+    ws.onmessage = (event) => console.log("Server says:", event.data);
+
+    ws.onclose = () => console.log("Connection closed");
+  </script>
+</body>
+</html>
